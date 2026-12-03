@@ -26,38 +26,54 @@
 
 ---
 
-## 🎯 Projeto em Andamento
+### Conciliação de notas fiscais
 
-### **Previsão de Churn**
-*Desenvolvimento de uma solução avançada de classificação para análise de dados de clientes bancários, com o objetivo de identificar de forma precisa aqueles com maior propensão ao churn, contribuindo para estratégias de retenção mais assertivas e eficientes.*
+Coleta de documentos fiscais eletrônicos (NFS-e, CT-e e NF-e) de múltiplas filiais.
 
-**Repositório:** <a href="https://github.com/PedroMeerholz/churn-ml" target="_blank">Acessar no GitHub</a>
+**Minha participação** — Desenvolvi a interface gráfica, integrei o sistema à plataforma de notas fiscais e aos provedores de IA OpenAI e Anthropic. Também apresentei o sistema ao cliente.
+
+**Tecnologias** — Python, FastAPI, React, PostgreSQL e Docker.
+
+### Agente de IA integrado ao Microsoft Teams
+
+O agente recebe mensagens de texto e áudio pelo Microsoft Teams e automatiza o registro de reuniões no Salesforce.
+
+**Minha participação** — Fiz correções sob demanda, gerenciei o ambiente em nuvem, configurei o DNS e apresentei o sistema ao cliente.
+
+**Tecnologias** — Python, FastAPI, Teams Framework, Azure e Cloudflare.
+
+### Atendimento automatizado de clientes
+
+Agente de IA que consulta uma base de conhecimento para automatizar o atendimento de pré-venda.
+
+**Minha participação** — Levantei os requisitos, planejei a arquitetura, desenvolvi o software, tratei os dados e construí a base de conhecimento.
+
+**Tecnologias** — Python, Streamlit, FastAPI, LangChain, Ollama e FAISS.
+
+### Leitura inteligente de documentos fiscais
+
+O sistema classifica documentos fiscais, extrai as informações relevantes e as armazena no banco de dados.
+
+**Minha participação** — Levantei os requisitos, planejei a arquitetura, desenvolvi o software e tratei os dados.
+
+**Tecnologias** — Python, Streamlit, FastAPI, API da OpenAI, pandas e Docker.
+
+### Automação do fluxo de cotação de insumos
+
+Fluxo automatizado que extrai dados de cotações de insumos e os envia diretamente ao sistema interno.
+
+**Minha participação** — Levantei os requisitos, planejei a arquitetura, tratei os dados e integrei os sistemas.
+
+**Tecnologias** — Python, NiceGUI, FastAPI, API da OpenAI, MarkItDown e Docker.
+
+### Previsão de demanda de estoque
+
+Previsão de demanda a partir dos dados de consumo e reposição de estoque.
+
+**Minha participação** — Levantei os requisitos, planejei a arquitetura, tratei os dados, integrei os sistemas e trabalhei na modelagem estatística da demanda.
+
+**Tecnologias** — Python, NiceGUI, FastAPI, SciPy e Docker.
 
 ---
 
-## 🖼️ Todos os Projetos
-
-<div style="display: flex; overflow-x: auto; gap: 20px; padding-bottom: 10px;">
-
-<div style="min-width:300px; max-width:320px; border: 1px solid #ddd; border-radius: 8px; padding: 20px; background: #fafafa;">
-<b>🔗 <a href="https://github.com/PedroMeerholz/viagens-ml" target="_blank">Recomendação de Destinos</a></b>
-<br/>
-<sub>
-Desenvolvimento de um sistema completo de classificação que analisa preferências do usuário e características de destinos para sugerir locais ideais para viagem.
-</sub>
-</div>
-
-<div style="min-width:300px; max-width:320px; border: 1px solid #ddd; border-radius: 8px; padding: 20px; background: #fafafa;">
-<b>🔗 <a href="https://github.com/PedroMeerholz/churn-ml" target="_blank">Previsão de Churn</a></b>
-<br/>
-<sub>
-Desenvolvimento de uma solução avançada de classificação para análise de dados de clientes bancários, com o objetivo de identificar de forma precisa aqueles com maior propensão ao churn.
-</sub>
-</div>
-
-</div>
-<!-- <sup><i>(Arraste pro lado &rarr;)</i></sup> -->
-
----
-
-*Última atualização: 11/10/2025*
+*Última atualização: 03/12/2026*
