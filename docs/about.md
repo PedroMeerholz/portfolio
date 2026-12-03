@@ -8,8 +8,8 @@
 ### **Pós-Graduação | Inteligência Artificial Aplicada**
 - **Instituição:** SENAI/SC
 - **Período:** 06/2025 - 05/2026
-- **Status:** Em Andamento
+- **Status:** Concluído
 
 ---
 
-*Última atualização: 03/10/2025*
+*Última atualização: 03/12/2026*
