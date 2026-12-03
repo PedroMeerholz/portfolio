@@ -6,4 +6,4 @@
 
 ---
 
-*Última atualização: 03/10/2025*
+*Última atualização: 03/12/2026*
