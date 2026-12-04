@@ -1,0 +1,91 @@
+---
+interface Props {
+  category: string;
+  heading: string;
+  projects: {
+    title: string; date?: string; placement?: string; summary: string; contribution?: string; detail?: string;
+    result?: string; tools?: string; demo?: string; repo?: string;
+    fields?: { label: string; text?: string; links?: { name: string; url: string }[] }[];
+  }[];
+}
+const { category, heading, projects } = Astro.props;
+---
+<section id={category} aria-label={heading}>
+  <div class="grid">
+    {projects.map((project, i) => (
+      <article>
+        {project.date && <div class="event-meta">
+          <strong>{project.placement}</strong>
+          <span>{project.date}</span>
+        </div>}
+        <h3>{project.title}</h3>
+        <p>{project.summary}</p>
+        <div class="actions">
+          <button class="open" aria-haspopup="dialog" aria-controls={'project-'+category+'-'+i} aria-label={'Ver detalhes de '+project.title}>Ver detalhes <span aria-hidden="true">↗</span></button>
+        </div>
+        <dialog id={'project-'+category+'-'+i} aria-labelledby={'title-'+category+'-'+i}>
+          <header><form method="dialog"><button autofocus>Fechar ×</button></form></header>
+          <div class="detail">
+            <h3 id={'title-'+category+'-'+i}>{project.title}</h3>
+            <p>{project.summary}</p>
+            {project.contribution && <><h4>Minha participação</h4><p>{project.contribution}</p></>}
+            {project.detail && <><h4>Como funciona</h4><p>{project.detail}</p></>}
+            {project.result && <><h4>Resultado</h4><p>{project.result}</p></>}
+            {project.tools && <><h4>Tecnologias</h4><p>{project.tools}</p></>}
+            {project.fields?.map(field => <><h4>{field.label}</h4><p>{field.text}{field.links?.map((link, index) => <>{index > 0 && ', '}<a href={link.url}>{link.name}</a></>)}</p></>)}
+            {project.repo && <nav>{project.demo && <a href={project.demo}>Testar recomendador</a>}<a href={project.repo}>GitHub ↗</a></nav>}
+          </div>
+        </dialog>
+      </article>
+    ))}
+  </div>
+</section>
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.open[aria-controls]')) {
+    const dialog = document.getElementById(button.getAttribute('aria-controls')!);
+    if (dialog instanceof HTMLDialogElement) button.addEventListener('click', () => dialog.showModal());
+  }
+</script>
+<style>
+  #profissionais { padding-bottom:0; }
+  #pessoais { padding-top:4rem; }
+  .event-meta { display:flex; align-items:baseline; flex-wrap:wrap; gap:.25rem .65rem; width:100%; margin-bottom:.75rem; font-size:.8125rem; color:#c4cdd1; }
+  .event-meta strong { color:var(--action-color); }
+  .event-meta span { margin-left:auto; text-align:right; }
+  .actions { display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem; margin-top:auto; }
+  section { max-width:76rem; margin:auto; padding:clamp(3rem,7vw,7rem) max(1.5rem,4vw); }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  article,dialog { background:#191f25; border:1px solid #354048; border-radius:.85rem; color:#f6f4ef; }
+  section { --action-color:#f5b653; }
+  @media (min-width:1024px) {
+    .grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  }
+  @media (hover:hover) {
+    article:hover { border-color:var(--action-color); }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    article { transition:border-color 220ms ease-in-out; }
+  }
+  article { display:flex; flex-direction:column; align-items:flex-start; padding:clamp(1.5rem,3vw,2.75rem); }
+  h3 { font-size:clamp(1.35rem,2.2vw,1.85rem); line-height:1.18; letter-spacing:-.035em; margin:0; text-wrap:balance; }
+  p { color:#c4cdd1; line-height:1.65; }
+  button,a { font:inherit; color:var(--action-color); }
+  button { background:transparent; cursor:pointer; }
+  .open { border:0; margin-top:auto; padding:.75rem 0; font-weight:700; }
+  .open span { margin-left:.4rem; }
+  button:hover,a:hover { color:#ffda95; }
+  dialog { width:min(38rem,92vw); max-height:85dvh; padding:0; }
+  dialog::backdrop { background:#060a0ed9; }
+  :global(body:has(dialog[open])) { overflow:hidden; }
+  header { position:sticky; top:0; display:flex; justify-content:flex-end; background:#191f25; padding:1rem; }
+  header button { padding:.55rem .9rem; border:1px solid #53616c; border-radius:.4rem; }
+  .detail { padding:0 clamp(1.5rem,4vw,3rem) 2rem; }
+  h4 { margin:1.6rem 0 .4rem; }
+  h4+p { margin-top:0; }
+  nav { display:flex; align-items:center; flex-wrap:wrap; gap:1.5rem; }
+  nav a:first-child { background:#f5b653; color:#101419; padding:.75rem 1rem; border-radius:.4rem; text-decoration:none; font-weight:700; }
+  @media(max-width:700px) {
+    .grid { grid-template-columns:1fr; }
+    dialog { width:100%; height:100dvh; max-width:none; max-height:none; margin:0; border:0; border-radius:0; }
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+const email = 'meerholz.pedro@gmail.com';
+---
+<section id="contato" aria-label="Contato">
+  <div>
+    <h2>E-mail</h2>
+    <p>{email}</p>
+  </div>
+  <div>
+    <h2>LinkedIn</h2>
+    <p>Pedro Meerholz</p>
+    <a href="https://www.linkedin.com/in/pmeerholz/">Conversar no LinkedIn</a>
+  </div>
+</section>
+<style>
+  section { max-width:76rem; margin:auto; padding:clamp(3rem,7vw,7rem) max(1.5rem,4vw); display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; }
+  section > div { border-top:1px solid #354048; padding-top:1.5rem; }
+  h2 { margin:0; font:500 clamp(2rem,3vw,3rem)/1.15 Georgia,serif; }
+  p { color:#d2d8da; overflow-wrap:anywhere; }
+  a { display:inline-block; color:#f5b653; font-weight:700; padding:.75rem 0; text-underline-offset:.22em; }
+  @media(max-width:700px) { section { grid-template-columns:1fr; } }
+</style>

@@ -1,0 +1,48 @@
+---
+import '@fontsource-variable/manrope';
+import PortfolioTabs from '../components/PortfolioTabs.astro';
+import Graph from '../components/Graph.astro';
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pedro Meerholz</title>
+  </head>
+  <body>
+    <main><div class="hero">
+      <Graph />
+      <section>
+        <h1>Pedro Meerholz</h1>
+        <p>Desenvolvedor de software<br />
+          Vencedor do <strong>ActInSpace Brazil 2026</strong> e <strong>Airbus Special Prize</strong></p>
+        <a href="#especialidades">Conheça o meu trabalho</a>
+      </section>
+    </div>
+    <PortfolioTabs />
+    </main>
+  </body>
+</html>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html) { scroll-behavior: smooth; }
+  }
+  :global(*) { box-sizing: border-box; }
+  body { margin: 0; background: #101419; color: #f6f4ef; font-family: 'Manrope Variable', sans-serif; }
+  .hero { min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 4vw; background: radial-gradient(ellipse at 22% 55%, #253440, transparent 57%); }
+
+  section { max-width: 38rem; padding: 1.5rem; }
+  h1 { font: 500 clamp(3rem, 6vw, 7rem)/1 Georgia, serif; letter-spacing: -.055em; margin: 0; }
+  p { font-size: clamp(1.1rem, 1.7vw, 1.6rem); line-height: 1.5; color: #d2d8da; }
+  strong { color: #f5b653; }
+  a { display: inline-block; margin-top: .6rem; padding: .85rem 1.45rem; border-radius: .4rem; background: #f5b653; color: #171411; font-weight: 750; text-decoration: none; }
+  a:hover { background: #ffd291; }
+  @media (max-width: 700px) {
+    .hero { grid-template-columns: 1fr; align-content: center; padding: 1rem 0 2rem; }
+
+    section { position: relative; margin-top: 1rem; padding: 0 1.5rem; }
+  }
+</style>
+
+

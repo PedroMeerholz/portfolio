@@ -1,0 +1,185 @@
+---
+import CardSection from "./CardSection.astro";
+const events = [
+  {
+    "title": "Hackaton Big Data 2025",
+    "summary": "Desenvolvimento de um sistema para prever a próxima compra de um item com base no histórico",
+    "fields": [
+      {
+        "label": "Tema",
+        "text": "Forecast de Vendas"
+      },
+      {
+        "label": "Projeto",
+        "text": "Sistema de Previsão de Vendas Semanais"
+      },
+      {
+        "label": "Resultado",
+        "text": "37º lugar"
+      },
+      {
+        "label": "Equipe",
+        "links": [
+          {
+            "name": "Pedro Vinícius Meerholz",
+            "url": "https://www.linkedin.com/in/pmeerholz/"
+          },
+          {
+            "name": "Renan Mocelin",
+            "url": "https://www.linkedin.com/in/renan-mocelin-br/"
+          },
+          {
+            "name": "Nathan Arrais",
+            "url": "https://www.linkedin.com/in/nathan-arrais/"
+          }
+        ]
+      },
+      {
+        "label": "Data",
+        "text": "09/09/2025 a 21/09/2025"
+      }
+    ]
+  },
+  {
+    "title": "ActInSpace Brazil 2026",
+    "summary": "Detecção de locais com possibilidade de incêndio em linhas elétricas através de imagens de satélites",
+    "fields": [
+      {
+        "label": "Desafio",
+        "text": "Reinforce the autonomy of Airbus satellites"
+      },
+      {
+        "label": "Projeto",
+        "text": "Monitoramento de linhas de energia com imagem de satélites"
+      },
+      {
+        "label": "Resultado",
+        "text": "1º lugar"
+      },
+      {
+        "label": "Equipe",
+        "links": [
+          {
+            "name": "Pedro Vinícius Meerholz",
+            "url": "https://www.linkedin.com/in/pmeerholz/"
+          },
+          {
+            "name": "Renan Mocelin",
+            "url": "https://www.linkedin.com/in/renan-mocelin-br/"
+          },
+          {
+            "name": "Lucas Porfirio",
+            "url": "https://www.linkedin.com/in/lucasporfirionunes/"
+          },
+          {
+            "name": "João Vitor Sanmartin",
+            "url": "https://www.linkedin.com/in/joaovitorsanmartin/"
+          },
+          {
+            "name": "Eduardo Chiarani",
+            "url": "https://www.linkedin.com/in/eduardo-chiarani-b56bb7125/"
+          }
+        ]
+      },
+      {
+        "label": "Data",
+        "text": "30/01/2026 a 31/01/2026"
+      }
+    ]
+  },
+  {
+    "title": "ActInSpace 2026 - Finals",
+    "placement": "Premiado",
+    "summary": "Detecção de locais com possibilidade de incêndio em linhas elétricas através de imagens de satélites",
+    "fields": [
+      {
+        "label": "Desafio",
+        "text": "Reinforce the autonomy of Airbus satellites"
+      },
+      {
+        "label": "Projeto",
+        "text": "Monitoramento de linhas de energia com imagem de satélites"
+      },
+      {
+        "label": "Resultado",
+        "text": "Premiado com o Airbus Special Prize como projeto mais inovador do desafio Reinforce the autonomy of Airbus satellites"
+      },
+      {
+        "label": "Equipe",
+        "links": [
+          {
+            "name": "Pedro Vinícius Meerholz",
+            "url": "https://www.linkedin.com/in/pmeerholz/"
+          },
+          {
+            "name": "Renan Mocelin",
+            "url": "https://www.linkedin.com/in/renan-mocelin-br/"
+          },
+          {
+            "name": "Lucas Porfirio",
+            "url": "https://www.linkedin.com/in/lucasporfirionunes/"
+          },
+          {
+            "name": "João Vitor Sanmartin",
+            "url": "https://www.linkedin.com/in/joaovitorsanmartin/"
+          },
+          {
+            "name": "Eduardo Chiarani",
+            "url": "https://www.linkedin.com/in/eduardo-chiarani-b56bb7125/"
+          }
+        ]
+      },
+      {
+        "label": "Data",
+        "text": "01/04/2026 a 02/04/2026"
+      }
+    ]
+  },
+  {
+    "title": "HackBrasil 2026",
+    "placement": "Nas finais",
+    "summary": "Desenvolvimento de uma plataforma para descomplicar o ensino da política para os eleitores brasileiros.",
+    "fields": [
+      {
+        "label": "Tema",
+        "text": "Acesso a Educação"
+      },
+      {
+        "label": "Projeto",
+        "links": [
+          {
+            "name": "Mandatômetro",
+            "url": "https://mandatometro.com.br/"
+          }
+        ]
+      },
+      {
+        "label": "Resultado",
+        "text": "Classificado para as finais (Em Andamento)"
+      },
+      {
+        "label": "Equipe",
+        "links": [
+          {
+            "name": "Pedro Vinícius Meerholz",
+            "url": "https://www.linkedin.com/in/pmeerholz/"
+          },
+          {
+            "name": "Renan Mocelin",
+            "url": "https://www.linkedin.com/in/renan-mocelin-br/"
+          },
+          {
+            "name": "Nathan Arrais",
+            "url": "https://www.linkedin.com/in/nathan-arrais/"
+          }
+        ]
+      },
+      {
+        "label": "Data",
+        "text": "04/11/2026 a 12/12/2026"
+      }
+    ]
+  }
+];
+---
+<CardSection category="hackathons" heading="Hackathons" projects={events.map(event => ({ ...event, placement: event.placement ?? event.fields.find(field => field.label === 'Resultado')?.text, date: event.fields.find(field => field.label === 'Data')?.text }))} />

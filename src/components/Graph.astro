@@ -1,0 +1,79 @@
+﻿---
+const count = 64;
+const points = Array.from({ length: count }, (_, i) => {
+  const y = 1 - (2 * i + 1) / count;
+  const radius = Math.sqrt(1 - y * y);
+  const angle = i * Math.PI * (3 - Math.sqrt(5));
+  return [radius * Math.cos(angle), y, radius * Math.sin(angle)];
+});
+const edges = points.flatMap((a, i) => points.flatMap((b, j) =>
+  j > i && Math.hypot(...a.map((v, k) => v - b[k])) < 0.56 ? [[i, j]] : []
+));
+---
+<figure>
+  <svg viewBox="-125 -125 250 250" role="img" aria-label="Grafo tridimensional">
+    <circle r="102" fill="none" stroke="#81b5bb" stroke-width=".6" />
+    {edges.map(([a,b]) => <line data-a={a} data-b={b} x1={points[a][0]*100} y1={points[a][1]*100} x2={points[b][0]*100} y2={points[b][1]*100} />)}
+    {points.map(([x,y,z], i) => <circle data-x={x} data-y={y} data-z={z} cx={x*100} cy={y*100} r="1.8" fill={i%9 === 0 ? '#ffc674' : '#a4e4e1'} />)}
+  </svg>
+</figure>
+<style>
+  figure { margin: 0; text-align: center; }
+  svg { display: block; width: min(100%, 66svh); margin: auto; }
+  line { stroke: #81b5bb; stroke-width: .42; }
+  @media (max-width:700px) { svg { width: min(100%, 44svh); } }
+</style>
+<script>
+  const svg = document.querySelector<SVGSVGElement>('figure svg')!;
+  const nodes = Array.from(svg.querySelectorAll<SVGCircleElement>('circle[data-x]'), el => ({
+    el, x: Number(el.dataset.x), y: Number(el.dataset.y), z: Number(el.dataset.z)
+  }));
+  const edges = Array.from(svg.querySelectorAll('line'), el => ({
+    el, a: Number(el.dataset.a), b: Number(el.dataset.b)
+  }));
+  let yaw = .35, pitch = -.12;
+  function draw() {
+    const points = nodes.map(({el, x, y, z}) => {
+      const side = x * Math.cos(yaw) + z * Math.sin(yaw);
+      const depth = z * Math.cos(yaw) - x * Math.sin(yaw);
+      const front = depth * Math.cos(pitch) + y * Math.sin(pitch);
+      const scale = 100;
+      const px = side * scale;
+      const py = (y * Math.cos(pitch) - depth * Math.sin(pitch)) * scale;
+      el.setAttribute('cx', String(px));
+      el.setAttribute('cy', String(py));
+      el.setAttribute('r', String(1.65 + front * .8));
+      el.style.opacity = String(.72 + front * .27);
+      return { px, py, front };
+    });
+    for (const {el, a, b} of edges) {
+      el.setAttribute('x1', String(points[a].px));
+      el.setAttribute('y1', String(points[a].py));
+      el.setAttribute('x2', String(points[b].px));
+      el.setAttribute('y2', String(points[b].py));
+      el.style.opacity = String(.42 + .18 * (points[a].front + points[b].front));
+    }
+  }
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  let previousTime = 0;
+
+  function rotate(time: number) {
+    if (previousTime) yaw += Math.min(time - previousTime, 100) * 0.00016;
+    previousTime = time;
+    draw();
+    frame = requestAnimationFrame(rotate);
+  }
+
+  function syncAnimation() {
+    cancelAnimationFrame(frame);
+    previousTime = 0;
+    if (!document.hidden && !reducedMotion.matches) frame = requestAnimationFrame(rotate);
+  }
+
+  draw();
+  syncAnimation();
+  document.addEventListener('visibilitychange', syncAnimation);
+  reducedMotion.addEventListener('change', syncAnimation);
+</script>
+

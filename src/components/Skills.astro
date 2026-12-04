@@ -1,0 +1,100 @@
+---
+const areas = [
+  { title: 'Desenvolvimento de software', skills: 'Levantamento de requisitos, arquitetura de software, desenvolvimento de APIs e interfaces, modelagem de bancos relacionais.', tools: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'MySQL', 'Git', 'Docker'] },
+  { title: 'Agentes de IA', skills: 'Construção de bases de conhecimento, busca por similaridade e integração de modelos de linguagem.', tools: ['LangChain', 'Ollama', 'OpenAI', 'Anthropic'] },
+  { title: 'Machine learning e deep learning', skills: 'Preparação de dados, classificação, modelagem estatística, avaliação de modelos, ajuste de hiperparâmetros e quantização de redes neurais.', tools: ['pandas', 'scikit-learn', 'Keras', 'MLflow', 'Optuna', 'SciPy'] },
+  { title: 'Automação e integração de sistemas', skills: 'Mapeamento de fluxos de trabalho, coleta e transferência de dados, integração com plataformas externas e desenvolvimento no-code.', tools: ['Python', 'Glide', 'Google Sheets'] },
+  { title: 'Infraestrutura e nuvem', skills: 'Gestão de ambientes em nuvem e configuração de DNS.', tools: ['Azure', 'Cloudflare', 'AWS'] }
+];
+---
+<section id="especialidades" aria-label="O que faço">
+  <div class="panel" style={"--count:"+areas.length}>
+    {areas.map((area, i) => (
+      <div class="topic" style={'--row:' + (i + 1)}>
+        <button type="button" aria-expanded={i === 0 ? "true" : "false"} aria-controls={"skill-"+i}>{area.title}</button>
+        <div class="content" id={"skill-"+i} inert={i !== 0}>
+          <h3>{area.title}</h3>
+          <dl>
+            <dt>Habilidades</dt><dd>{area.skills}</dd>
+            <dt>Tecnologias</dt><dd><ul class="technologies">
+              {area.tools.map(name => <li>
+                <img src={import.meta.env.BASE_URL + 'images/tech/' + name.toLowerCase().replaceAll(' ', '-') + '.svg'} width="26" height="26" alt="" />
+                <span>{name === 'OpenAI' || name === 'Anthropic' ? name + ' API' : name}</span>
+              </li>)}
+            </ul></dd>
+          </dl>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+<style>
+  section { max-width:76rem; margin:auto; padding:clamp(3rem,7vw,7rem) max(1.5rem,4vw); }
+  .panel { overflow:clip; display:grid; --selected-row:2; }
+  .technologies { display:flex; flex-wrap:wrap; gap:.85rem; padding:0; margin:.65rem 0 0; list-style:none; }
+  .technologies li { display:grid; justify-items:center; gap:.35rem; min-width:3rem; font-size:.78rem; }
+  .technologies img { object-fit:contain; }
+  .topic { display:contents; }
+  button { grid-column:1; grid-row:var(--row); text-align:left; font:inherit; background:none; border:0; cursor:pointer; color:#bac4c8; font-weight:650; padding:1rem 1.25rem; border-bottom:1px solid #354048; }
+  button[aria-expanded="true"] { color:#ffcc80; box-shadow:inset 3px 0 #f5b653; }
+  button:focus-visible { outline:2px solid #f5b653; outline-offset:-2px; }
+  /* Os painéis compartilham uma célula dimensionada pelo maior conteúdo. */
+  .content[inert] { visibility:hidden; opacity:0; }
+  @media (prefers-reduced-motion:no-preference) {
+
+
+    button { transition:color 180ms ease, box-shadow 180ms ease; }
+  }
+  h3 { font:500 clamp(1.9rem,3.4vw,3rem)/1.12 Georgia,serif; margin:0; }
+  dd { line-height:1.65; margin:0; color:#c4cdd1; }
+  dt { color:#f5b653; font-weight:700; margin:1.2rem 0 .25rem; }
+  @media(min-width:701px) {
+    .panel { grid-template-columns:minmax(0,2fr) minmax(0,3fr); column-gap:clamp(2rem,6vw,6rem); }
+    .content { grid-column:2; grid-row:1 / span var(--count); }
+  }
+  @media(max-width:700px) {
+    button { grid-row:calc(2 * var(--row) - 1); display:flex; justify-content:space-between; gap:1rem; align-items:center; }
+    button::after { content:'+'; }
+    button[aria-expanded="true"]::after { content:'−'; }
+    .content { grid-column:1; grid-row:var(--selected-row); padding:.25rem 1.25rem 1rem; }
+    h3 { display:none; }
+  }
+</style>
+<script>
+  const panel = document.querySelector<HTMLElement>('#especialidades .panel')!;
+  const buttons = Array.from(panel.querySelectorAll('button'));
+  let current = 0;
+  let animations: Animation[] = [];
+  const contents = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')!)!);
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      const collapse = matchMedia('(max-width:700px)').matches && button.getAttribute('aria-expanded') === 'true';
+      const previous = current;
+      animations.forEach(animation => animation.cancel());
+      animations = [];
+      current = collapse ? -1 : index;
+      buttons.forEach(item => {
+        const selected = !collapse && item === button;
+        item.setAttribute('aria-expanded', String(selected));
+        document.getElementById(item.getAttribute('aria-controls')!)!.inert = !selected;
+      });
+      panel.style.setProperty('--selected-row', String(2 * (index + 1)));
+      if (collapse || previous === index || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const offset = index > previous ? 32 : -32;
+      const timing = { duration: 300, easing: 'cubic-bezier(.22,.68,.22,1)' };
+      if (previous >= 0) {
+        animations.push(contents[previous].animate([
+          { transform:'translateY(0)', opacity:1, visibility:'visible' },
+          { transform:'translateY('+(-offset)+'px)', opacity:0, visibility:'visible' }
+        ], timing));
+      }
+      animations.push(contents[index].animate([
+        { transform:'translateY('+offset+'px)', opacity:0 },
+        { transform:'translateY(0)', opacity:1 }
+      ], timing));
+    });
+  });
+  matchMedia('(min-width:701px)').addEventListener('change', event => {
+    if (event.matches && !panel.querySelector('[aria-expanded="true"]')) buttons[0].click();
+  });
+</script>

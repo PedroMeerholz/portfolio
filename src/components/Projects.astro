@@ -1,0 +1,78 @@
+---
+import CardSection from "./CardSection.astro";
+const { category: selectedCategory } = Astro.props;
+const projects = [
+  {
+    category: 'profissionais',
+    title: 'Agente de IA para Microsoft Teams',
+    summary: 'Transforma mensagens de texto e áudio no Teams em registros de reuniões no Salesforce.',
+    contribution: 'Fiz correções sob demanda, gerenciei o ambiente em nuvem, configurei o DNS e apresentei o sistema ao cliente.',
+    tools: 'Python, FastAPI, Teams Framework, Azure e Cloudflare.'
+  },
+  {
+    category: 'pessoais',
+    title: 'Recomendador de destinos de viagem',
+    summary: 'Sugere destinos combinando as preferências de quem viaja com as características de cada lugar.',
+    detail: 'O sistema reúne preparação de dados, classificação e uma interface interativa em Streamlit. Os dados ficam no Amazon S3. O MLflow registra os experimentos para comparar modelos, e o Optuna ajusta os hiperparâmetros.',
+    result: 'O modelo alcançou 85% de acurácia nas recomendações validadas. A interface apresenta o resultado em tempo real.',
+    tools: 'Python, pandas, scikit-learn, MLflow, Optuna, Streamlit, Amazon S3 e Hugging Face.',
+    demo: 'https://huggingface.co/spaces/pedromeerholz/viagens-ml',
+    repo: 'https://github.com/PedroMeerholz/viagens-ml'
+  },
+  {
+    category: 'pessoais',
+    title: 'Deep Learning Aplicado à Detecção de Queda',
+    summary: 'Usa uma rede neural para identificar quedas a partir de dados de movimento. O modelo foi compactado para rodar no microcontrolador ESP32.',
+    contribution: 'Analisei e tratei os dados, treinei as redes neurais e apliquei quantização aos modelos para reduzir seu tamanho.',
+    tools: 'C++, Python, pandas, Keras e scikit-learn.',
+    repo: 'https://github.com/PedroMeerholz/esp32-fall-detection'
+  },
+  {
+    category: 'profissionais',
+    title: 'Conciliação de notas fiscais',
+    summary: 'Reúne documentos fiscais eletrônicos de várias filiais, incluindo NFS-e, CT-e e NF-e.',
+    contribution: 'Desenvolvi a interface gráfica, integrei o sistema à plataforma de notas fiscais e aos provedores de IA OpenAI e Anthropic. Também apresentei o sistema ao cliente.',
+    tools: 'Python, FastAPI, React, PostgreSQL e Docker.'
+  },
+  {
+    category: 'profissionais',
+    title: 'Atendimento automatizado de clientes',
+    summary: 'Responde a dúvidas de pré-venda consultando uma base de conhecimento.',
+    contribution: 'Levantei os requisitos, planejei a arquitetura, desenvolvi o software, tratei os dados e construí a base de conhecimento.',
+    tools: 'Python, Streamlit, FastAPI, LangChain, Ollama e FAISS.'
+  },
+  {
+    category: 'profissionais',
+    title: 'Leitura inteligente de documentos fiscais',
+    summary: 'Classifica documentos fiscais, extrai os dados relevantes e os grava em banco de dados.',
+    contribution: 'Levantei os requisitos, planejei a arquitetura, desenvolvi o software e tratei os dados.',
+    tools: 'Python, Streamlit, FastAPI, API da OpenAI, pandas e Docker.'
+  },
+  {
+    category: 'profissionais',
+    title: 'Automação do fluxo de cotação de insumos',
+    summary: 'Extrai dados das cotações de insumos e os envia ao sistema interno.',
+    contribution: 'Levantei os requisitos, planejei a arquitetura, tratei os dados e integrei os sistemas.',
+    tools: 'Python, NiceGUI, FastAPI, API da OpenAI, MarkItDown e Docker.'
+  },
+  {
+    category: 'profissionais',
+    title: 'Previsão de demanda de estoque',
+    summary: 'Estima a demanda a partir do histórico de consumo e reposição de estoque.',
+    contribution: 'Levantei os requisitos, planejei a arquitetura, tratei os dados, integrei os sistemas e trabalhei na modelagem estatística da demanda.',
+    tools: 'Python, NiceGUI, FastAPI, SciPy e Docker.'
+  },
+  {
+    category: 'profissionais',
+    title: 'Gestor de reembolso',
+    summary: 'Sistema de monitoramento de gastos de viagens reembolsáveis.',
+    contribution: 'Levantei os requisitos, construí o sistema no-code, modelei os dados e apresentei os resultados.',
+    tools: 'Glide e Google Sheets.'
+  }
+];
+---
+<div id={selectedCategory ? undefined : "projetos"}>
+  {(selectedCategory ? [selectedCategory] : ['profissionais', 'pessoais']).map(category => (
+    <CardSection category={category} heading={category === 'pessoais' ? 'Projetos Acadêmicos' : 'Projetos Profissionais'} projects={projects.filter(project => project.category === category)} />
+  ))}
+</div>
