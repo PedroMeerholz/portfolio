@@ -1,60 +1,30 @@
-# Portfolio - Pedro Vinícius Meerholz
+# Portfólio de Pedro Meerholz
 
-## 📋 Pré-requisitos
+Portfólio em Astro com habilidades, projetos profissionais e acadêmicos, hackathons, publicações e contato.
 
-- Python 3.12
-- pip (gerenciador de pacotes Python)
-- Git
+## Desenvolvimento local
 
-## 🚀 Instalação
+Use Node.js 22.23.4 ou superior e npm 9.6.5 ou superior. Na raiz do projeto, execute:
 
-### 1. Clone o repositório
-```bash
-git clone https://github.com/pedromeerholz/profile.git
-cd profile
+```sh
+npm ci
+npm run dev
 ```
 
-### 2. Crie um ambiente virtual (recomendado)
-```bash
-python -m venv venv
-source venv/bin/activate  # No Windows: venv\Scripts\activate
+Abra o endereço exibido no terminal.
+
+## Gerar o site
+
+```sh
+npm run build
+npm exec astro preview
 ```
 
-### 3. Instale as dependências
-```bash
-pip install -r requirements.txt
-```
+O primeiro comando gera o site estático em `dist/`. O segundo permite conferir essa versão localmente.
 
-## 🛠️ Como executar o projeto
+## Onde editar
 
-### Desenvolvimento local
-Para visualizar o site localmente durante o desenvolvimento:
-```bash
-mkdocs serve
-```
-O site estará disponível em `http://127.0.0.1:8000` e será atualizado automaticamente quando você modificar os arquivos.
-
-### Build para produção
-Para gerar os arquivos estáticos do site:
-```bash
-mkdocs build
-```
-Os arquivos serão gerados na pasta `site/`.
-
-## 📁 Estrutura do projeto
-
-```
-portfolio/
-├── docs/                 # Páginas do site (Markdown)
-│   └── index.md         # Página inicial
-├── site/                # Site gerado (criado pelo build)
-├── mkdocs.yml           # Configuração do MkDocs
-├── requirements.txt     # Dependências Python
-└── README.md           # Este arquivo
-```
-
-## 📝 Adicionando conteúdo
-
-1. Crie novos arquivos `.md` na pasta `docs/`
-2. Adicione as páginas ao menu editando `mkdocs.yml` na seção `nav:`
-3. Execute `mkdocs serve` para visualizar as mudanças
+- `src/pages/index.astro` contém a apresentação e reúne as seções do portfólio.
+- `src/components/PortfolioTabs.astro` define a ordem das abas e a navegação.
+- `src/components/` contém as habilidades, projetos, hackathons, publicações e informações de contato.
+- `public/images/tech/` contém os ícones das tecnologias.
