@@ -11,7 +11,7 @@ interface Props {
 const { category, heading, projects } = Astro.props;
 ---
 <section id={category} aria-label={heading}>
-  <div class="grid">
+  <div class="grid" style={{ "--columns": Math.max(1, Math.min(projects.length, 3)) }}>
     {projects.map((project, i) => (
       <article>
         {project.date && <div class="event-meta">
@@ -55,10 +55,11 @@ const { category, heading, projects } = Astro.props;
   .actions { display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem; margin-top:auto; }
   section { max-width:76rem; margin:auto; padding:clamp(3rem,7vw,7rem) max(1.5rem,4vw); }
   .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  .grid:has(> article:only-child) { grid-template-columns:1fr; }
   article,dialog { background:#191f25; border:1px solid #354048; border-radius:.85rem; color:#f6f4ef; }
   section { --action-color:#f5b653; }
   @media (min-width:1024px) {
-    .grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .grid { grid-template-columns:repeat(var(--columns),minmax(0,1fr)); }
   }
   @media (hover:hover) {
     article:hover { border-color:var(--action-color); }
