@@ -12,7 +12,7 @@ const projects = [
   {
     category: 'pessoais',
     title: 'Recomendador de destinos de viagem',
-    summary: 'Sugere destinos combinando as preferências de quem viaja com as características de cada lugar.',
+    summary: 'Usa um modelo de classificação para recomendar destinos de acordo com as preferências do viajante e as características de cada local.',
     detail: 'O sistema reúne preparação de dados, classificação e uma interface interativa em Streamlit. Os dados ficam no Amazon S3. O MLflow registra os experimentos para comparar modelos, e o Optuna ajusta os hiperparâmetros.',
     result: 'O modelo alcançou 85% de acurácia nas recomendações validadas. A interface apresenta o resultado em tempo real.',
     tools: 'Python, pandas, scikit-learn, MLflow, Optuna, Streamlit, Amazon S3 e Hugging Face.',
@@ -22,7 +22,7 @@ const projects = [
   {
     category: 'pessoais',
     title: 'Deep Learning Aplicado à Detecção de Queda',
-    summary: 'Usa uma rede neural para identificar quedas a partir de dados de movimento. O modelo foi compactado para rodar no microcontrolador ESP32.',
+    summary: 'Identifica quedas a partir de dados de movimento com uma rede neural compactada para execução no microcontrolador ESP32.',
     contribution: 'Analisei e tratei os dados, treinei as redes neurais e apliquei quantização aos modelos para reduzir seu tamanho.',
     tools: 'C++, Python, pandas, Keras e scikit-learn.',
     repo: 'https://github.com/PedroMeerholz/esp32-fall-detection'
